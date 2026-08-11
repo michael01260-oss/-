@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>티앙팡 | 숲의 숨결과 함께 즐기는 달콤한 휴식</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f7f1e8;
+    --cream-deep: #efe4d3;
+    --beige: #e9dcc7;
+    --rose-gold: #b8836a;
+    --rose-gold-light: #d4a690;
+    --forest-green: #1f3b2c;
+    --forest-green-deep: #16291f;
+    --gold: #cdae6d;
+    --text-dark: #2c2620;
+    --text-muted: #6f6457;
+    --white: #fffdf9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .serif {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .accent-serif {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  img { max-width: 100%; display: block; }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- Fade-in Animation ---------- */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(247, 241, 232, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(184, 131, 106, 0.2);
+    transition: padding 0.3s ease;
+  }
+
+  .nav-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 32px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--forest-green);
+    letter-spacing: 0.08em;
+  }
+
+  .logo span {
+    color: var(--rose-gold);
+  }
+
+  nav ul {
+    display: flex;
+    gap: 44px;
+  }
+
+  nav a {
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    color: var(--text-dark);
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.3s ease;
+  }
+
+  nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background: var(--rose-gold);
+    transition: width 0.3s ease;
+  }
+
+  nav a:hover {
+    color: var(--rose-gold);
+  }
+
+  nav a:hover::after {
+    width: 100%;
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+  .menu-toggle span {
+    width: 26px;
+    height: 2px;
+    background: var(--forest-green);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-image: linear-gradient(180deg, rgba(22,41,31,0.35) 0%, rgba(22,41,31,0.15) 45%, rgba(22,41,31,0.55) 100%), url('https://via.placeholder.com/1920x1080/354a3a/ffffff?text=%EC%88%B2%EC%86%8D+%ED%86%B5%EC%9C%A0%EB%A6%AC+%EC%B9%B4%ED%8E%98+%EC%9D%B8%ED%85%8C%EB%A6%AC%EC%96%B4');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .hero-content {
+    color: var(--white);
+    padding: 0 24px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2.1rem, 5vw, 3.8rem);
+    line-height: 1.4;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.35);
+    margin-bottom: 34px;
+  }
+
+  .hero-sub {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.88);
+    margin-bottom: 40px;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 16px 44px;
+    border: 1px solid var(--gold);
+    color: var(--white);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .btn:hover {
+    background: var(--gold);
+    color: var(--forest-green-deep);
+    border-color: var(--gold);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--white);
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  .scroll-indicator::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.6);
+    margin: 10px auto 0;
+    animation: scrollMove 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollMove {
+    0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+    50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+    51% { transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+  }
+
+  /* ---------- Green Banner ---------- */
+  .banner {
+    background: linear-gradient(135deg, var(--forest-green) 0%, var(--forest-green-deep) 100%);
+    color: var(--gold);
+    text-align: center;
+    padding: 64px 24px;
+    position: relative;
+  }
+
+  .banner::before, .banner::after {
+    content: '❧';
+    display: block;
+    font-size: 1.6rem;
+    margin-bottom: 18px;
+    opacity: 0.8;
+  }
+
+  .banner::after { display: none; }
+
+  .banner p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+    font-style: italic;
+    max-width: 780px;
+    margin: 0 auto;
+    letter-spacing: 0.02em;
+    line-height: 1.8;
+  }
+
+  /* ---------- Section Common ---------- */
+  section.content {
+    padding: 130px 0 100px;
+  }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .section-head .eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rose-gold);
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+    color: var(--forest-green);
+  }
+
+  .section-head .line {
+    width: 60px;
+    height: 1px;
+    background: var(--rose-gold);
+    margin: 26px auto 0;
+  }
+
+  /* ---------- Menu Grid ---------- */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px 48px;
+  }
+
+  .menu-card {
+    background: var(--white);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(44, 38, 32, 0.06);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+  }
+
+  .menu-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 50px rgba(44, 38, 32, 0.12);
+  }
+
+  .menu-card .img-wrap {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .menu-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .menu-card:hover img {
+    transform: scale(1.05);
+  }
+
+  .menu-card-body {
+    padding: 30px 32px 36px;
+  }
+
+  .menu-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+
+  .menu-card-top h3 {
+    font-size: 1.5rem;
+    color: var(--text-dark);
+  }
+
+  .menu-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--rose-gold);
+    white-space: nowrap;
+  }
+
+  .menu-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--forest-green);
+    background: var(--cream-deep);
+    border: 1px solid rgba(31,59,44,0.18);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .menu-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.75;
+  }
+
+  .menu-divider {
+    text-align: center;
+    margin: 20px 0 60px;
+  }
+
+  /* ---------- Location Section ---------- */
+  .location {
+    background: var(--cream-deep);
+  }
+
+  .location-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .location-map img {
+    width: 100%;
+    border-radius: 4px;
+    box-shadow: 0 20px 50px rgba(44,38,32,0.1);
+  }
+
+  .location-info h3 {
+    font-size: 1.7rem;
+    color: var(--forest-green);
+    margin-bottom: 24px;
+  }
+
+  .info-row {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 22px;
+    font-size: 0.98rem;
+    font-weight: 300;
+  }
+
+  .info-row .label {
+    min-width: 90px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--rose-gold);
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--forest-green-deep);
+    color: rgba(255,255,255,0.82);
+    padding: 80px 0 36px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--white);
+    margin-bottom: 18px;
+    letter-spacing: 0.08em;
+  }
+
+  .footer-logo span { color: var(--gold); }
+
+  .footer-desc {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    max-width: 320px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);
+    font-size: 1.05rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .footer-col p, .footer-col a {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.72);
+    margin-bottom: 12px;
+    display: block;
+    transition: color 0.3s ease;
+  }
+
+  .footer-col a:hover {
+    color: var(--gold);
+  }
+
+  .footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.05em;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    nav { display: none; }
+    .menu-toggle { display: flex; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .location-wrap { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+    section.content { padding: 90px 0 70px; }
+  }
+
+  @media (max-width: 860px) {
+    nav.open {
+      display: flex;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background: var(--cream);
+      flex-direction: column;
+      padding: 20px 32px 30px;
+      border-top: 1px solid rgba(184,131,106,0.2);
+    }
+    nav.open ul {
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .container { padding: 0 20px; }
+    .menu-card-body { padding: 24px 22px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#home" class="logo">티앙<span>팡</span></a>
+    <nav id="mainNav">
+      <ul>
+        <li><a href="#home">홈</a></li>
+        <li><a href="#tea">차 메뉴</a></li>
+        <li><a href="#dessert">디저트</a></li>
+        <li><a href="#location">오시는 길</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Thé et Pain</p>
+    <h1>숲의 숨결과 함께<br>즐기는 달콤한 휴식</h1>
+    <p class="hero-sub">따뜻한 크림빛 라운지와 초록빛 숲이 만나는 곳, 티앙팡</p>
+    <a href="#tea" class="btn">메뉴 둘러보기</a>
+  </div>
+  <div class="scroll-indicator">SCROLL</div>
+</section>
+
+<div class="banner fade-in">
+  <p>저희 카페의 모든 메뉴는<br>유기농 재료와 전통적인 방식으로 정성을 다해 만들어집니다.</p>
+</div>
+
+<section class="content" id="tea">
+  <div class="container">
+    <div class="section-head fade-in">
+      <p class="eyebrow">Signature Selection</p>
+      <h2>차 메뉴 (Tea)</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card fade-in">
+        <div class="img-wrap">
+          <img src="https://via.placeholder.com/800x600/e9dcc7/6f6457?text=Vanilla+Chai" alt="따뜻한 잔에 담긴 바닐라 차이, 계피 스틱 가니시">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-tag">HOT / ICE</span>
+          <div class="menu-card-top">
+            <h3>바닐라 차이</h3>
+            <span class="menu-price">₩7,500</span>
+          </div>
+          <p class="menu-desc">천연 바닐라 빈과 수제 차이 스파이스가 만나 부드럽고 깊은 풍미를 선사합니다.</p>
+        </div>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div class="img-wrap">
+          <img src="https://via.placeholder.com/800x600/e9dcc7/6f6457?text=Apple+Cinnamon+Chai" alt="사과 슬라이스가 올라간 애플 시나몬 차이">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-tag">HOT / ICE</span>
+          <div class="menu-card-top">
+            <h3>애플 시나몬 차이</h3>
+            <span class="menu-price">₩8,000</span>
+          </div>
+          <p class="menu-desc">신선한 사과와 계피의 달콤하고 스파이시한 조화가 일품인 차.</p>
+        </div>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div class="img-wrap">
+          <img src="https://via.placeholder.com/800x600/e9dcc7/6f6457?text=Iced+Royal+Milk+Tea" alt="얼음이 가득한 아이스 로열 밀크티">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-tag">ICE ONLY</span>
+          <div class="menu-card-top">
+            <h3>아이스 로열 밀크티</h3>
+            <span class="menu-price">₩8,500</span>
+          </div>
+          <p class="menu-desc">최상급 아삼 찻잎을 진하게 우려낸 클래식하고 고급스러운 밀크티.</p>
+        </div>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div class="img-wrap">
+          <img src="https://via.placeholder.com/800x600/e9dcc7/6f6457?text=Assam+Milk+Tea" alt="진한 색의 아삼 밀크티">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-tag">HOT / ICE</span>
+          <div class="menu-card-top">
+            <h3>아삼 밀크티</h3>
+            <span class="menu-price">₩7,000</span>
+          </div>
+          <p class="menu-desc">진한 홍차의 깊은 맛과 우유의 부드러움이 어우러진 정통 밀크티.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content" id="dessert" style="background: var(--cream-deep);">
+  <div class="container">
+    <div class="section-head fade-in">
+      <p class="eyebrow">Handmade Everyday</p>
+      <h2>디저트 (Dessert)</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card fade-in">
+        <div class="img-wrap">
+          <img src="https://via.placeholder.com/800x600/e9dcc7/6f6457?text=Creme+Brulee" alt="토치로 카라멜라이징한 크림 브륄레">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <h3>크림 브륄레</h3>
+            <span class="menu-price">₩6,500</span>
+          </div>
+          <p class="menu-desc">부드러운 커스터드 크림 위에 카라멜라이징된 설탕이 바삭하게 즐거운 맛.</p>
+        </div>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div class="img-wrap">
+          <img src="https://via.placeholder.com/800x600/e9dcc7/6f6457?text=Scone" alt="클로티드 크림과 잼이 곁들여진 스콘">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-tag">클로티드 크림 & 잼 포함</span>
+          <div class="menu-card-top">
+            <h3>스콘</h3>
+            <span class="menu-price">₩6,000</span>
+          </div>
+          <p class="menu-desc">버터 향이 가득한 따뜻한 스콘에 클로티드 크림과 잼을 곁들여 드립니다.</p>
+        </div>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div class="img-wrap">
+          <img src="https://via.placeholder.com/800x600/e9dcc7/6f6457?text=Basque+Cheesecake" alt="짙은 카라멜 색의 바스크 치즈 케이크 한 조각">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-tag">1 SLICE</span>
+          <div class="menu-card-top">
+            <h3>바스크 치즈 케이크</h3>
+            <span class="menu-price">₩9,000</span>
+          </div>
+          <p class="menu-desc">고온에서 그을린 짙은 카라멜 풍미와 스모키한 향의 치즈 케이크.</p>
+        </div>
+      </div>
+
+      <div class="menu-card fade-in">
+        <div class="img-wrap">
+          <img src="https://via.placeholder.com/800x600/e9dcc7/6f6457?text=Green+Tea+Tiramisu" alt="말차 가루가 뿌려진 녹차 티라미수">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <h3>녹차 티라미스</h3>
+            <span class="menu-price">₩8,500</span>
+          </div>
+          <p class="menu-desc">최고급 마스카포네 크림과 진한 말차의 풍미가 층층이 느껴지는 디저트.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content location" id="location">
+  <div class="container">
+    <div class="section-head fade-in">
+      <p class="eyebrow">Visit Us</p>
+      <h2>오시는 길</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="location-wrap fade-in">
+      <div class="location-map">
+        <img src="https://via.placeholder.com/700x520/d7c9ae/4a4238?text=Map+to+Cafe+T%27hé+et+Pain" alt="티앙팡 카페 위치 지도">
+      </div>
+      <div class="location-info">
+        <h3>숲속에서 만나는 티앙팡</h3>
+        <div class="info-row">
+          <span class="label">ADDRESS</span>
+          <span>서울특별시 종로구 북촌로 15길 24, 티앙팡</span>
+        </div>
+        <div class="info-row">
+          <span class="label">TEL</span>
+          <span>02-1234-5678</span>
+        </div>
+        <div class="info-row">
+          <span class="label">HOURS</span>
+          <span>매일 10:00 - 21:00 (Last Order 20:30)<br>연중무휴</span>
+        </div>
+        <div class="info-row">
+          <span class="label">PARKING</span>
+          <span>건물 내 지하 주차장 이용 가능 (2시간 무료)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">티앙<span>팡</span></div>
+        <p class="footer-desc">고급스러운 호텔 라운지와 따뜻한 숲속 오두막의 조화. 유기농 재료와 전통 방식으로 정성을 다하는 디저트 카페입니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>서울특별시 종로구 북촌로 15길 24</p>
+        <p>02-1234-5678</p>
+        <a href="https://instagram.com" target="_blank" rel="noopener">@theetpain_official</a>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <p>매일 10:00 - 21:00</p>
+        <p>Last Order 20:30</p>
+        <p>연중무휴</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Thé et Pain (티앙팡). All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('menuToggle').addEventListener('click', function () {
+    document.getElementById('mainNav').classList.toggle('open');
+  });
+
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  fadeEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
